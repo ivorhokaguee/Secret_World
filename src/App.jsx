@@ -13,10 +13,40 @@ const stages = [
 ]
 
 function App() {
+  // states das pagina
   const [pags , setPag] = useState(stages[0].pag)
-  const [words] = useState(wordsList)
-  console.log(words)
+  const [words] = useState(wordsList) 
+
+  // states para atribuir Categoria e Palavra
+  const [pickedCategory, setPickedCategory] = useState("")
+  const [pickedWords, setPickedWords] = useState("")
+  const [letter, setLetter] = useState([])
+
+  const  pickedCategoryAndWords = () => {
+    const categories = Object.keys(words)
+    const category = categories[Math.floor(Math.random() * Object.keys(words).length)]
+    console.log(category)
+
+    const word = words[category][Math.floor(Math.random() * words[category].length)]
+    console.log(word)
+
+    return {category, word}
+  }
+
+
+  // estagios do jogo
   const startGame = () => {
+    const {category, word} = pickedCategoryAndWords()
+    
+    let worldletters = word.split("")
+    worldletters = worldletters.map((l) => l.toLowerCase())
+    
+    setPickedCategory(category)
+    setPickedWords(word)
+    setLetter(worldletters)
+    
+    console.log("categ: "+category+" words: "+word)
+    console.log(worldletters)
     setPag(stages[1].pag)
   }
   const verifyLetter =  () => {
@@ -28,11 +58,11 @@ function App() {
 
   return (
     <div className='app'>
-    
+
       {pags === "start" && <StartScreen  startGame={startGame} />}
       {pags === "ingame" && <Game verifyLetter={verifyLetter} />}
       {pags === "overgame" && <OverGame retry={retry} />}
-       
+
     </div>
   )
 }
