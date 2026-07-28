@@ -20,7 +20,12 @@ function App() {
   // states para atribuir Categoria e Palavra
   const [pickedCategory, setPickedCategory] = useState("")
   const [pickedWords, setPickedWords] = useState("")
-  const [letter, setLetter] = useState([])
+  const [letters, setLetters] = useState([])
+
+  const [guessedLetters, setGuessedLetters] = useState([])
+  const [wrongLetters, setWrongLetters] = useState([])
+  const [guesses, setGuesses] = useState(3)
+  const [score, setScore] = useState(0)
 
   const  pickedCategoryAndWords = () => {
     const categories = Object.keys(words)
@@ -43,15 +48,28 @@ function App() {
     
     setPickedCategory(category)
     setPickedWords(word)
-    setLetter(worldletters)
-    
+    setLetters(worldletters)
+
     console.log("categ: "+category+" words: "+word)
     console.log(worldletters)
     setPag(stages[1].pag)
   }
-  const verifyLetter =  () => {
-    setPag(stages[2].pag)
+
+  const verifyLetter = (letter) => {
+    let letterNormalized = letter.toLowerCase()
+    
+    if(guessedLetters.includes(letterNormalized) || wrongLetters.includes(letterNormalized)){
+      return;
+    }
+
+    if(letters.includes(letterNormalized)){
+      setGuessedLetters((actualLettregusses) => [...actualLettregusses, letterNormalized])
+    }else{
+      setWrongLetters((actualLettrewrong) => [...actualLettrewrong, letterNormalized])
+    }
+    
   }
+    
   const retry = () => {
     setPag(stages[0].pag)
   }
@@ -60,9 +78,18 @@ function App() {
     <div className='app'>
 
       {pags === "start" && <StartScreen  startGame={startGame} />}
-      {pags === "ingame" && <Game verifyLetter={verifyLetter} />}
-      {pags === "overgame" && <OverGame retry={retry} />}
+      {pags === "ingame" && <Game 
+        verifyLetter={verifyLetter} 
+        pickedCategory={pickedCategory}
+        pickedWords={pickedWords}
+        letters={letters}
+        guessedLetters={guessedLetters} 
+        wrongLetters={wrongLetters}
+        guesses={guesses}
+        score={score}
 
+      />}
+      {pags === "overgame" && <OverGame retry={retry} />}
     </div>
   )
 }

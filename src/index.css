@@ -13,3 +13,26 @@ body{
   );
   color: white;
 }
+
+button{
+    width: 120px;
+    margin: 1.5em;
+    padding: 1.0em;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 1.0em;
+    color: white;
+    text-align: center;
+    border-radius: 15px;
+    background: darkgreen;
+    border: solid 2px lightgreen;
+    transition:1000ms;
+}
+
+button:hover{
+    
+    width: 125px;
+    border: solid 6px darkgreen;
+    background-color: lightgreen;
+    color: black;
+}

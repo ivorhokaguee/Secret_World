@@ -1,0 +1,62 @@
+.game p{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size:larger;
+}
+.game span{
+    color: rgb(56, 220, 56);
+    font-weight: 800;
+    font-size: 20px;
+    text-decoration:underline;
+}
+.game h2{
+    font-size: 28px;
+    font-weight: 800;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+
+.wordsContainer{
+    margin: 1.5em;
+    padding: 1.5em;
+    border: 5px solid lightgreen;
+    border-radius: 10px;
+    background-color: darkgreen;
+    display: flex;
+    
+}
+
+.wordsContainer .letter, .wordsContainer .blankSquare{
+    font-size: 50px;
+    line-height: 1.5em;
+    border: 3px solid #eee;
+    border-radius: 10px;
+    height: 80px;
+    width: 80px;
+    text-transform: uppercase;
+    background-color:#fff;
+    color: darkslategrey;
+    font-weight: bold;
+    
+}
+
+.letter{
+   margin-left: 0.2em ;
+   margin-right: 0.2em;
+    
+}
+
+.letterconteiner form{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+}
+.letterconteiner input{
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    border: solid lightgreen;
+    border-radius: 5px;
+    background-color: #fff;
+    color: black
+}
+s
