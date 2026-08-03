@@ -1,0 +1,15 @@
+.OverGame p {
+    font-size: 30px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size:larger;
+}
+.OverGame span{
+    color: rgb(56, 220, 56);
+    font-weight: 800;
+    font-size: 35px;
+    font-weight: 800;
+    margin: 5px;
+    text-decoration:underline;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size:larger;
+}

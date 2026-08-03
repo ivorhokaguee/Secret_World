@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react'
 
 import './App.css'
+
 import {wordsList} from "./data/Words.jsx"
 import StartScreen from './components/StartScreen'
 import OverGame from './components/OverGame'
@@ -27,20 +28,19 @@ function App() {
   const [guesses, setGuesses] = useState(3)
   const [score, setScore] = useState(0)
 
-  const  pickedCategoryAndWords = () => {
+  // atribuindo logica a palavra e categoria
+  const pickedCategoryAndWords = useCallback(() => {
     const categories = Object.keys(words)
     const category = categories[Math.floor(Math.random() * Object.keys(words).length)]
-    console.log(category)
 
     const word = words[category][Math.floor(Math.random() * words[category].length)]
-    console.log(word)
 
     return {category, word}
-  }
-
+  },[words])
 
   // estagios do jogo
-  const startGame = () => {
+  const startGame = useCallback(() => {
+    clearLetterStages()
     const {category, word} = pickedCategoryAndWords()
     
     let worldletters = word.split("")
@@ -50,10 +50,11 @@ function App() {
     setPickedWords(word)
     setLetters(worldletters)
 
-    console.log("categ: "+category+" words: "+word)
+    console.log(category, word)
     console.log(worldletters)
+    
     setPag(stages[1].pag)
-  }
+  },[pickedCategoryAndWords])
 
   const verifyLetter = (letter) => {
     let letterNormalized = letter.toLowerCase()
@@ -66,30 +67,58 @@ function App() {
       setGuessedLetters((actualLettregusses) => [...actualLettregusses, letterNormalized])
     }else{
       setWrongLetters((actualLettrewrong) => [...actualLettrewrong, letterNormalized])
+      setGuesses((actualGusses) => actualGusses - 1) 
     }
     
   }
+  //limpando palavras certas e erradas
+  const clearLetterStages = () => {
+    setGuessedLetters([])
+    setWrongLetters([])
+  }
+
+  //lidando com quando o usuario perder o jogo
+  useEffect(() => {
+    if(guesses <= 0){
+      clearLetterStages()
+      setPag(stages[2].pag)
+    }
+  }, [guesses])
+
+  //lidando com a atribuição de pontos
+  useEffect(() =>{
+    const uniquiletter = [...new Set(letters)]
     
+    if((guessedLetters.length === uniquiletter.length) && (pags === stages[1].pag) ){
+      setScore((actualScore) => (actualScore += 100))
+      startGame()
+    }
+      
+  },[guessedLetters, letters, startGame, pags])
+
   const retry = () => {
+    setScore(0)
+    setGuesses(3)
     setPag(stages[0].pag)
   }
 
+  //logica de transição de paginas
   return (
     <div className='app'>
 
       {pags === "start" && <StartScreen  startGame={startGame} />}
       {pags === "ingame" && <Game 
         verifyLetter={verifyLetter} 
-        pickedCategory={pickedCategory}
-        pickedWords={pickedWords}
-        letters={letters}
-        guessedLetters={guessedLetters} 
-        wrongLetters={wrongLetters}
-        guesses={guesses}
-        score={score}
+         pickedCategory={pickedCategory}
+         pickedWords={pickedWords}
+         letters={letters}
+          guessedLetters={guessedLetters} 
+          wrongLetters={wrongLetters}
+          guesses={guesses}
+          score={score}
 
       />}
-      {pags === "overgame" && <OverGame retry={retry} />}
+      {pags === "overgame" && <OverGame retry={retry} score={score}/>}
     </div>
   )
 }

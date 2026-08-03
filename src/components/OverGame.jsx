@@ -1,9 +1,10 @@
 import React from 'react'
-
-const OverGame = ({retry}) => {
+import "./OverGame.css"
+const OverGame = ({retry, score}) => {
   return (
-    <div>OverGame
-      <button onClick={retry}>a</button>
+    <div className='OverGame'>
+      <p>sua pontuação e: <span className='endPoint'>{score}</span></p>
+      <button onClick={retry}>Reiniciar</button>
     </div>
     
   )
